@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@layer base {
+  /* 1. High-Contrast Focus Indicators */
+  :focus-visible {
+    @apply outline-none ring-2 ring-amber-500 ring-offset-2 ring-offset-[#0f172a];
+  }
+
+  /* 2. Standard Screen Reader Class */
+  /* Using raw CSS here to avoid Tailwind v4 compiler errors */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* 3. Respect System 'Reduced Motion' */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-delay: -1ms !important;
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      background-attachment: initial !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* 4. Touch Target Sizes for Mobile */
+  .min-touch-target {
+    @apply min-w-[44px] min-h-[44px];
+  }
+}
